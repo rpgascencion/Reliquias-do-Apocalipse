@@ -77,8 +77,8 @@ function injetarFicha(app, html) {
 	if (!actor || actor.type !== "character") return;
 	const raiz = elemento(html);
 	if (!raiz || raiz.querySelector(".rel-recurso")) return;
-	// nomes do livro na lista de perícias (o sistema mostra a chave do atributo: con, car)
-	if (cfg("nomesLivro", true)) raiz.querySelectorAll(".skills-list .item-abl span").forEach((sp) => {
+	// nomes do livro na lista de perícias (ficha padrão e Ficha Hayd)
+	if (cfg("nomesLivro", true)) raiz.querySelectorAll(".skills-list .item-abl span, .hf-pericia-atr").forEach((sp) => {
 		const t = sp.textContent.trim().toLowerCase();
 		if (t === "con") sp.textContent = "vig"; else if (t === "car") sp.textContent = "pre";
 	});
@@ -98,10 +98,10 @@ function injetarFicha(app, html) {
 	const lis = liRecurso("ed", "ED", r.ed?.value ?? ed.max, ed.max, dicaED.replace(/"/g, "&quot;"))
 		+ liRecurso("sanidade", "Sanidade", r.sanidade?.value ?? san.max, san.max, dicaSan);
 
-	// ao lado de PV/PM (ficha comum ou ficha em abas)
+	// ao lado de PV/PM (ficha comum, ficha em abas ou Ficha Hayd do t20-hayd-ui)
 	const mana = raiz.querySelector("li.attribute.mana");
 	if (mana) mana.insertAdjacentHTML("afterend", lis);
-	else (raiz.querySelector(".sheet-body") ?? raiz).insertAdjacentHTML("afterbegin", `<ul class="attributes flexrow rel-recursos-solto">${lis}</ul>`);
+	else (raiz.querySelector(".sheet-body") ?? raiz.querySelector(".hf-aba-conteudo") ?? raiz).insertAdjacentHTML("afterbegin", `<ul class="attributes flexrow rel-recursos-solto">${lis}</ul>`);
 
 	// barra do Relíquias: atributo da Bênção, bônus, descanso e distribuição
 	const opts = Object.entries(ATRIBUTOS_MENTAIS).map(([k, v]) => `<option value="${k}" ${k === ed.atr ? "selected" : ""}>${v}</option>`).join("");
